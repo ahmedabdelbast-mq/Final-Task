@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لغة CSS ولمسات الجمال</title>
+  <style>
+    body {
+      font-family: Tahoma;
+      background-color: white;
+      color: black;
+      line-height: 1.8;
+      margin: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: darkblue;
+    }
+    h2 {
+      color: darkblue;
+    }
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid gray;
+      padding: 8px;
+    }
+    th {
+      background-color: lightgray;
+    }
+    img {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>لغة CSS ولمسات الجمال</h1>
+  <p><strong>إعداد الطالب:</strong> احمد عبد الباسط محمد حسن عبد الوهاب</p>
+  <p><strong>الرقم الجامعي:</strong> 2504153</p>
+  <p><strong>المادة:</strong> تطبيقات الانترنت والمنصات الإلكترونية</p>
+  <p><strong>الفرقة:</strong> الثانية</p>
+  <p><strong>إشراف:</strong> ا.د/ مها زغلول و د/ فاطمه مصطفى</p>
+
+  <img src="css.jpg" alt="شعار لغة CSS3" width="300">
+  <p>
+    <button onclick="welcome()">رسالة ترحيب</button>
+    <button onclick="changeColor()">تغيير لون الخلفية</button>
+  </p>
+  <p id="message"></p>
+  <h2>المقدمة</h2>
+  <p>
+    لغة <strong>CSS</strong> (Cascading Style Sheets) لغة توصيف مشهورة، يمكن استخدامها في تنسيق
+    صفحات HTML لمواقع الويب وإظهارها بشكل جميل، وهي تعتبر مهمة لأي شخص مهتم بمجال الويب،
+    وذلك لأنها بمثابة الركن الأساسي الثاني من أركان بناء صفحات ومواقع الويب بعد لغة HTML
+    ولغة جافا سكربت JavaScript.
+  </p>
+  <p>
+    ولغة CSS لها فوائد عظيمة في تصميم المواقع، حيث أنها تُستخدم في:
+  </p>
+  <ul>
+    <li>إنشاء تصاميم خاصة لمختلف وسائل عرض الموقع مثل الشاشات والطابعات والهواتف النقالة ... إلخ.</li>
+    <li>التحكم بالتصميم من خلال ملف واحد.</li>
+    <li>التحكم بتفاصيل التصميم بشكل كبير ودقيق.</li>
+  </ul>
+  <p>
+    ومن خلال اطلاعي على المراجع المهتمة بـ CSS وجدت أنها توفر علينا الكثير من الوقت والجهد
+    وتجعل حياتنا أكثر سهولة.
+  </p>
+  <h2>عرض الموضوع</h2>
+  <h3>ما هي CSS؟</h3>
+  <p>
+    CSS هي اختصار <strong>Cascading Style Sheets</strong> وتعني بالعربية (صفحات الأنماط الانسيابية)،
+    وهي تساعد على تنسيق وترتيب صفحة HTML بشكل رائع ولكنها <strong>ليست لغة برمجة</strong>.
+  </p>
+  <h3>طرق كتابة أكواد CSS</h3>
+  <p>هناك ثلاث طرق لكتابة أكواد CSS:</p>
+
+  <h4>1) داخل الوسم نفسه (Inline)</h4>
+  <p>
+    كتابة التنسيق في القسم style في داخل أي وسم من وسوم HTML (داخل صفحة HTML)، مثال:
+  </p>
+  <pre>&lt;p style="font-size:20pt; font-family:Tahoma;"&gt;the text&lt;/p&gt;</pre>
+
+  <h4>2) داخل الجزء head في صفحة HTML (Internal)</h4>
+  <p>
+    كتابة كود CSS في الجزء head في صفحة HTML، وذلك بكتابة وسم البداية
+    &lt;style type="text/css"&gt; ووسم النهاية &lt;/style&gt;
+    ونضع بينهما التنسيق، مثال:
+  </p>
+  <pre>&lt;html&gt;
+&lt;head&gt;
+  &lt;style type="text/css"&gt;
+    p { font-size:20pt; color:#000; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;the text&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  <h4>3) في ملف خارجي (External)</h4>
+  <p>
+    كتابة الكود في ملف خارج عن صفحة HTML، وتعتبر هذه الطريقة هي الأفضل إذا كان لدينا صفحات كثيرة.
+    مثال: عندما نريد تعديل لون الجدول سنقوم بتعديل ملف CSS فقط.
+  </p>
+  <p><strong>لكتابة CSS في صفحة مستقلة ومن ثم استدعائها:</strong></p>
+  <p>
+    <strong>أولاً:</strong> عند كتابة صفحة CSS نكتب أكواد التنسيق مباشرة ولا نكتب وسمي البداية
+    والنهاية الخاصة بـ style، مثال:
+  </p>
+  <pre>p { color: red; background-color: yellow; }
+h1 { color: black; }</pre>
+  <p>
+    <strong>ثانياً:</strong> عند استدعاء صفحة CSS لا بد أن نكتب كود الاستدعاء بين وسمي
+    &lt;head&gt;، وكود الاستدعاء هو (مع كتابة اسم ملف CSS في href):
+  </p>
+  <pre>&lt;link rel="stylesheet" type="text/css" href="style.css" /&gt;</pre>
+
+  <h3>بادئات المتصفحات في CSS3</h3>
+  <p>
+    يجب أن نستخدم في بعض الخصائص الجديدة في CSS3 البادئة الخاصة بكل متصفح، ولكي يتم عرض هذه
+    الخاصية بشكل صحيح في المتصفحات المختلفة وتظهر في كل المتصفحات لا بد أن نكتبها عدة مرات
+[10/12/2026 07:40 م] Fahd: مع تغيير بادئة المتصفح، ويجب أن نكتبها مرة بدون أي بادئة لتُعرض في بعض الصفحات الأخرى.
+  </p>
+  <table>
+    <tr>
+      <th>المتصفح</th>
+      <th>البادئة</th>
+    </tr>
+    <tr>
+      <td>فايرفوكس</td>
+      <td>-moz-</td>
+    </tr>
+    <tr>
+      <td>أوبرا</td>
+      <td>-o-</td>
+    </tr>
+    <tr>
+      <td>جوجل كروم وسفاري</td>
+      <td>-webkit-</td>
+    </tr>
+    <tr>
+      <td>إكسبلورر</td>
+      <td>-ms-</td>
+    </tr>
+  </table>
+  <h3>التعليقات في CSS</h3>
+  <p>في CSS نكتب التعليق بواسطة النجمة والشطرة المائلة، مثال:</p>
+  <pre>/* التعليق */</pre>
+
+  <h3>وحدات القياس في CSS</h3>
+  <p>في CSS نستخدم مجموعة من وحدات القياس وهي:</p>
+  <table>
+    <tr>
+      <th>الوحدة</th>
+      <th>الشرح</th>
+    </tr>
+    <tr>
+      <td>px</td>
+      <td>بيكسل</td>
+    </tr>
+    <tr>
+      <td>%</td>
+      <td>النسبة المئوية</td>
+    </tr>
+    <tr>
+      <td>em</td>
+      <td>كل واحد em يساوي 16px</td>
+    </tr>
+    <tr>
+      <td>in</td>
+      <td>إنش</td>
+    </tr>
+    <tr>
+      <td>cm</td>
+      <td>سنتي متر</td>
+    </tr>
+    <tr>
+      <td>mm</td>
+      <td>ملي متر</td>
+    </tr>
+    <tr>
+      <td>pt</td>
+      <td>نقطة، والنقطة = 1/72 إنش</td>
+    </tr>
+    <tr>
+      <td>pc</td>
+      <td>بيكا، والبيكا تساوي 12 نقطة وتساوي 1/6 إنش</td>
+    </tr>
+  </table>
+  <h2>المراجع</h2>
+  <ul>
+    <li>أحمد إبراهيم، المختصر المفيد في CSS، ص 4-5.</li>
+    <li>أحمد إبراهيم، مرجع سابق، ص 55.</li>
+    <li>حنان حسن، تعلم لغة CSS شرح مبسط وشامل.</li>
+    <li><a href="https://stackoverflow.com/questions/tagged/css">مساهمون من Overflow Stack (2023)، ملاحظات للعاملين بلغة CSS، المملكة المتحدة: أكاديمية حاسوب، ترجمة أيمن طارق القاضي، ص 18.</a></li>
+  </ul>
+  <script>
+    function welcome() {
+      document.getElementById("message").innerHTML = "مرحباً بك في صفحتي عن لغة CSS";
+    }
+    function changeColor() {
+      document.body.style.backgroundColor = "lightblue";
+    }
+  </script>
+</body>
+</html>
